@@ -1,0 +1,142 @@
+/* -------------------------------------------------
+   Global Reset & Base Styles
+------------------------------------------------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+}
+
+body {
+    background-color: #111827; /* gray-900 */
+    color: #f3f4f6; /* gray-100 */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem 1rem;
+    line-height: 1.5;
+}
+
+/* -------------------------------------------------
+   Typography
+------------------------------------------------- */
+h2 {
+    font-size: 1.875rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #e5e7eb;
+    text-align: center;
+}
+
+/* -------------------------------------------------
+   Users Grid Container
+------------------------------------------------- */
+.users-grid {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    /* display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 2rem; 
+    width: 100%; 
+    max-width: 1200px;
+    margin: 0 auto;*/
+}
+
+/* -------------------------------------------------
+   Single User Card
+------------------------------------------------- */
+.user{
+    border: 2px solid white;
+    border-radius: 5px;
+    margin: 10px;
+    width: 250px;
+    text-align: center;
+}
+
+.user:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Floating image on top-right */
+.user img {
+    border: 2px solid black;
+    border-radius: 15px;
+    width: 150px;
+    padding-top: 5px;
+}
+
+/* Name */
+.user h3 {
+    font-size: 1.25rem; /* text-xl */
+    margin-top: 0.75rem;
+    letter-spacing: -0.025em; /* tracking-tighter */
+    font-weight: 600;
+    color: #f3f4f6;
+}
+
+/* Email */
+.user h5 {
+    font-size: 0.875rem;
+    color: #a1a1aa; /* zinc-500 */
+    margin-top: 0.25rem;
+    font-weight: 400;
+}
+
+/* Action Buttons */
+.user .actions {
+    display: flex;
+    gap: 6rem;
+    margin-top: 2.5rem;
+    font-size: 0.875rem;
+}
+
+.user .actions a {
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.user .actions a.edit {
+    color: #d4d4d8; /* zinc-200 */
+    margin-left: 10px;
+}
+
+.user .actions a.edit:hover {
+    color: #ffffff;
+}
+
+.user .actions a.delete {
+    color: #ef4444; /* red-500 */
+}
+
+.user .actions a.delete:hover {
+    color: #f87171; /* red-400 */
+}
+
+/* -------------------------------------------------
+   Responsive Adjustments
+------------------------------------------------- */
+@media (max-width: 640px) {
+    .users-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .user {
+        width: 100%;
+        max-width: 20rem;
+        margin: 0 auto;
+    }
+}

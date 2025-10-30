@@ -1,0 +1,17 @@
+{
+  "name": "lecture-12",
+  "version": "1.0.0",
+  "description": "this is description ",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "UsmaN",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mongoe": "^0.0.4",
+    "mongoose": "^8.19.2"
+  }
+}
