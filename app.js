@@ -41,4 +41,22 @@ app.get("/delete/:id", async (req, res) => {
 
 })
 
+
+// show Edit foam 
+app.get("/edit/:id", async(req, res)=> {
+    let user = await userModel.findOne({_id: req.params.id});
+    res.render("edit", {user});
+})
+
+// edit
+// app.post("/edit/:id", async(req, res) => {
+//     let {name, email, image} = req.body;
+//     let editUser = await userModel.update({
+//         name: name,
+//         email: email,
+//         image: image
+//     })
+
+//     res.redirect("/read");
+// })
 app.listen(3000)
