@@ -34,4 +34,11 @@ app.get("/read", async (req, res) => {
 
 })
 
+// delete users 
+app.get("/delete/:id", async (req, res) => {
+    let deleteuser = await userModel.findOneAndDelete({_id: req.params.id});
+    res.redirect("/read");
+
+})
+
 app.listen(3000)
