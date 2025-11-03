@@ -49,14 +49,15 @@ app.get("/edit/:id", async(req, res)=> {
 })
 
 // edit
-// app.post("/edit/:id", async(req, res) => {
-//     let {name, email, image} = req.body;
-//     let editUser = await userModel.update({
-//         name: name,
-//         email: email,
-//         image: image
-//     })
+app.post("/edit/:id", async(req, res) => {
+    let {name, email, image} = req.body;
+    let editUser = await userModel.findByIdAndUpdate({_id: req.params.id}, {
+        name: name,
+        email: email,
+        image: image
+    }, {new: true})
 
-//     res.redirect("/read");
-// })
+    res.redirect("/read");
+})
+
 app.listen(3000)
